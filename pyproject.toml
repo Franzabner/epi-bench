@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epi-bench"
+version = "0.1.0"
+description = "Tooling for Energy Per Intelligence research — calculate EPI, plot Pareto frontiers, log power traces, run benchmarks."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Francisco Abner", email = "admin@yoso-yai.com"},
+]
+keywords = ["energy", "ai", "llm", "power-measurement", "benchmarking", "raspberry-pi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+ssh = ["paramiko>=3.4"]
+serial = ["pyserial>=3.5"]
+dev = [
+    "paramiko>=3.4",
+    "pyserial>=3.5",
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+epi-bench = "epibench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Franzabner/epi-bench"
+Paper = "https://github.com/Franzabner/energy-per-intelligence"
+Instrument = "https://github.com/Franzabner/epi-meter"
+
+[tool.setuptools.packages.find]
+include = ["epibench*"]
